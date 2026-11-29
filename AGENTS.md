@@ -14,6 +14,10 @@
 - `fan-out-fan-in-pattern`: `cd fan-out-fan-in-pattern && go run .` runs both examples (`errgroup.go` and `channel.go`) that fan out three fake external calls with different result types and join all values. It is the only module with an external dependency (`golang.org/x/sync`).
 - There are no tests, CI workflows, Makefile, formatter, or lint config. `go test ./...` inside a module reports `[no test files]` for every package.
 
+## Conventions
+
+- Use Conventional Commits for commit messages (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, etc.).
+
 ## Gotchas
 
 - `adapter/pubsub.InMemoryEventPublisher` dispatches asynchronous events (currently `OrderCreated`) in goroutines and exposes `Wait()`; `main` calls it before exiting or their output can be lost. `port.EventPublisher` intentionally does not include `Wait()`.
