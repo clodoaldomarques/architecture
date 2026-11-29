@@ -1,0 +1,14 @@
+%% Migrated from context.puml. Mermaid C4 does not support sprites or
+%% LAYOUT_WITH_LEGEND(), so those decorations were intentionally dropped.
+
+C4Container
+    title Container diagram for the ordering system
+
+    Person(user, "Customer", "People that need products")
+    Container(spa, "SPA", "angular", "The main interface that the customer interacts with")
+    Container(api, "API", "java", "Handles all business logic")
+    ContainerDb(db, "Database", "Microsoft SQL", "Holds product, order and invoice information")
+
+    Rel(user, spa, "Uses", "https")
+    Rel(spa, api, "Uses", "https")
+    Rel_R(api, db, "Reads/Writes")
