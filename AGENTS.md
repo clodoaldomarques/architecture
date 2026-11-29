@@ -8,8 +8,8 @@
 
 ## Commands
 
-- `domain-events`: `cd domain-events && go run .` prints the event flow. Go 1.18; uses `github.com/google/uuid`.
-- `observer-pattern`: `cd observer-pattern && go run .` prints observer updates. Go 1.18.
+- `domain-events`: `cd domain-events && go run .` prints the event flow. Go 1.27.1; uses `github.com/google/uuid`.
+- `observer-pattern`: `cd observer-pattern && go run .` prints observer updates. Go 1.27.1.
 - `semaphore-pattern`: `cd semaphore-pattern && go run .` uses Go 1.27.1. It launches goroutines; a buffered `chan struct{}` caps concurrent access and `sync.WaitGroup` lets `main` exit cleanly when all finish. A `time.Sleep` inside the protected section makes runs slow by design.
 - `fan-out-fan-in-pattern`: `cd fan-out-fan-in-pattern && go run .` runs both examples (`errgroup.go` and `channel.go`) that fan out three fake external calls with different result types and join all values. It is the only module with an external dependency (`golang.org/x/sync`).
 - There are no tests, CI workflows, Makefile, formatter, or lint config. `go test ./...` inside a module reports `[no test files]` for every package.
