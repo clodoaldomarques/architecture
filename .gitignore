@@ -8,6 +8,9 @@
 *.so
 *.dylib
 
+# Local Go CLI build for capital-gains
+/capital-gains/capital-gains
+
 # Test binary, built with `go test -c`
 *.test
 
